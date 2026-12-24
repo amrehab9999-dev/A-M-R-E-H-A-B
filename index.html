@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amr Ehab — Graphic Designer</title>
+<style>
+@font-face{font-family:HG;src:url(fonts/heuvel-400.ttf);font-weight:400;unicode-range:U+20-2F,U+3A-24F,U+2000-206F}
+@font-face{font-family:HG;src:url(fonts/heuvel-600.ttf);font-weight:600;unicode-range:U+20-2F,U+3A-24F,U+2000-206F}
+@font-face{font-family:HG;src:url(fonts/heuvel-800.ttf);font-weight:800;unicode-range:U+20-2F,U+3A-24F,U+2000-206F}
+@font-face{font-family:PS;src:url(fonts/palestine.ttf)}
+:root{--ink:#000;--paper:#f4f1ea;--orange:#f26a1b;--lime:#c8f04a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:HG,PS,sans-serif;overflow-x:clip;line-height:1.5}
+h1,h2,h3{font-weight:800;line-height:1.2}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;mix-blend-mode:difference;color:#fff}
+header nav{display:flex;gap:22px;font-size:19px}
+.hero{height:220vh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#cv,#word{position:absolute;inset:0;width:100%;height:100%}
+.stick{touch-action:pan-y}
+.title{position:absolute;right:4vw;bottom:8svh;text-shadow:0 2px 20px #000;max-width:34vw;z-index:2}
+.title h1{font-size:clamp(46px,6vw,100px);direction:ltr;text-align:right;line-height:.95}
+.title p{font-size:clamp(17px,1.7vw,26px);color:var(--orange);margin-top:18px}
+.side{position:absolute;left:4vw;bottom:9svh;text-shadow:0 2px 20px #000;font-size:clamp(24px,2.8vw,44px);max-width:20vw;z-index:2;line-height:1.35}
+.side b{color:var(--lime);font-weight:400}
+.story{padding:0 0 110px}
+.window{height:92vh;position:relative;overflow:hidden}
+.window img{width:100%;height:100%;object-fit:cover;clip-path:inset(18% 24% round 14px);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.window.in img{clip-path:inset(0 0)}
+.window h2{position:absolute;right:5vw;bottom:6vh;font-size:clamp(34px,6vw,92px);text-shadow:0 2px 30px #000}
+.text{padding:100px 5vw 0;display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.text h2{font-size:clamp(34px,5vw,76px)}
+.text p{font-size:clamp(18px,1.6vw,23px);color:#cfccc4;margin-bottom:18px}
+.work{padding:110px 0 0}
+.head{font-size:clamp(34px,4.6vw,66px);padding:0 5vw}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;padding:24px 5vw}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.tabs button{border:1px solid #333;border-radius:99px;padding:10px 26px;font-size:21px}
+.tabs button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#000}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:34px 20px;padding:0 5vw}
+.card{text-align:right;display:block}
+.card .pic{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#111}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card .pic.logo{display:grid;place-items:center;background:#000;border:1px solid #2a2a2a}
+.card .pic.logo img{width:60%;height:50%;object-fit:contain}
+.card:hover img,.card:focus-visible img{transform:scale(1.06)}
+.card h3{font-size:28px;padding-top:12px;text-align:right}
+.card span{display:flex;justify-content:space-between;color:var(--orange);font-size:19px}
+.card span em{font-style:normal;color:var(--lime)}
+#view{position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto;overscroll-behavior:contain;padding-bottom:80px}
+#view[hidden],#lb[hidden]{display:none}
+.vbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:#000e}
+.vbar button{border:1px solid #444;border-radius:99px;padding:8px 22px;font-size:20px}
+.vhead{padding:40px 5vw}
+.vhead span{color:var(--orange);font-size:20px}
+.vhead h2{font-size:clamp(36px,6vw,88px);text-align:right}
+.vhead p{font-size:22px;color:#c4c0b7;max-width:640px}
+.blink{display:inline-block;margin-top:22px;border:1px solid var(--orange);border-radius:99px;padding:8px 24px;font-size:20px}
+.blink[hidden]{display:none}
+.masonry{columns:3 300px;column-gap:14px;padding:0 5vw}
+.masonry.wide{columns:2 420px}
+.masonry.book{columns:1;max-width:1200px;margin:0 auto}
+.masonry button{display:block;width:100%;margin-bottom:14px;break-inside:avoid;padding:0;cursor:zoom-in}
+.masonry img{display:block;width:100%;height:auto;border-radius:12px;background:#111}
+.next{display:block;margin:60px auto 0;background:var(--lime);color:#000;border-radius:99px;padding:14px 34px;font-size:22px}
+#lb{position:fixed;inset:0;z-index:30;background:#000f;display:grid;place-items:center}
+#lb img{max-width:92vw;max-height:84svh}
+#lb button{position:absolute;font-size:44px;line-height:1;width:56px;height:56px;border-radius:50%;background:#222c}
+#lb .x{top:14px;left:14px}#lb .p{right:10px;bottom:14px}#lb .n{left:10px;bottom:14px}
+.clients{padding:110px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:40px 5vw 0}
+.chip{background:#000;border:1px solid #222;border-radius:14px;height:100px;display:grid;place-items:center;padding:14px}
+.chip img{max-width:100%;max-height:66px}
+.light{background:var(--paper);color:#111;padding:120px 5vw}
+.light h2{font-size:clamp(46px,8vw,128px)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:4vw;padding:34px 0;border-top:1px solid #0002;margin-top:30px}
+.row time{color:#c4500c;direction:ltr;text-align:right;font-weight:600}
+.row h3{font-size:clamp(24px,2.6vw,38px)}
+.row p{color:#333;font-size:21px}
+.links{margin-top:40px}
+.links a{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0;border-top:1px solid #0002;font-size:clamp(20px,2.4vw,34px);transition:color .2s,padding .2s}
+.links a:hover{color:#c4500c;padding-inline:14px}
+.links span:last-child{direction:ltr;overflow-wrap:anywhere}
+.cta{padding:150px 5vw 60px;text-align:center}
+.cta h2{font-size:clamp(48px,10vw,160px);color:var(--orange)}
+.btn{display:inline-block;margin-top:40px;background:var(--lime);color:#111;padding:16px 38px;border-radius:99px;font-size:22px}
+.cta small{display:block;margin-top:90px;color:#777;direction:ltr}
+.rv{opacity:0;transform:translateY(40px);transition:.8s}.rv.in{opacity:1;transform:none}
+@media(max-width:800px){
+ header nav{gap:14px;font-size:17px}
+ .title{bottom:5svh;max-width:92vw}.side{display:none}
+ .text,.row{grid-template-columns:1fr;gap:20px}
+ .window{height:65vh}
+}
+#vd{white-space:pre-line}
+.tabs{flex-wrap:wrap}
+.card .open{display:block;width:100%;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
+.card .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.card .acts>*{font:inherit;font-size:15px;color:#f4f2ec;background:none;border:1px solid #444;border-radius:99px;padding:6px 16px;cursor:pointer;text-decoration:none}
+.card .acts>*:hover{border-color:#c8f04a;color:#c8f04a}
+</style>
+</head>
+<body>
+<header><a href="#top"><b dir="ltr">AMR EHAB.</b></a><nav><a href="#story">عني</a><a href="#work">الشغل</a><a href="#path">الرحلة</a><a href="#contact">كلمني</a></nav></header>
+
+<section class="hero" id="top"><div class="stick">
+  <canvas id="word" aria-hidden="true"></canvas>
+  <canvas id="cv" role="img" aria-label="عمرو إيهاب"></canvas>
+  <div class="title" id="t1"><h1>Amr<br>Ehab</h1><p>جرافيك ديزاينر</p></div>
+  <div class="side" id="t2">بصمم هويات<br><b>تتفهم وتتفتكر</b></div>
+</div></section>
+
+<section class="story" id="story">
+  <div class="window"><img src="img/window.webp" alt="إعلان طريق من هوية رواج" loading="lazy"><h2>كل براند وراه حكاية</h2></div>
+  <div class="text rv">
+    <h2>والتصميم<br>هو اللي بيحكيها</h2>
+    <div><p>أنا عمرو إيهاب، جرافيك ديزاينر من الجيزة، بخبرة سنتين ونص في الهويات البصرية واللوجوهات والسوشيال ميديا والمطبوعات.</p>
+    <p>اشتغلت مع وكالات وعملاء فريلانس في مصر والخليج، وبحب أحوّل فكرة البراند لتصميم نضيف وعصري ومتناسق، ويتسلم في ميعاده.</p></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <h2 class="head">الشغل</h2>
+  <div class="tabs" role="group" aria-label="نوع الشغل"><button data-f="all" aria-pressed="true">الكل</button><button data-f="n" aria-pressed="false">دايركشن فيكسيا الجديد</button><button data-f="b" aria-pressed="false">براند آيدنتتي</button><button data-f="s" aria-pressed="false">سوشيال ميديا</button></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+  <div class="vbar"><button id="back">→ رجوع للشغل</button><b dir="ltr">AMR EHAB.</b></div>
+  <div class="vhead"><span id="vc"></span><h2 id="vt" dir="ltr"></h2><p id="vd"></p><a id="vl" class="blink" target="_blank" rel="noopener">شوف المشروع على بيهانس</a></div>
+  <div class="masonry" id="vg"></div>
+  <button class="next" id="next"></button>
+</div>
+<div id="lb" role="dialog" aria-modal="true" hidden><img alt=""><button class="x" aria-label="اقفل">×</button><button class="p" aria-label="اللي قبله">›</button><button class="n" aria-label="اللي بعده">‹</button></div>
+
+<section class="clients rv"><h2 class="head">22 براند اشتغلت معاهم</h2><div class="grid"><div class="chip"><img src="img/logo00.webp" alt="Al-Ashram Textile Group" loading="lazy"></div><div class="chip"><img src="img/logo01.webp" alt="El Banna Driving Academy" loading="lazy"></div><div class="chip"><img src="img/logo02.webp" alt="One Broker Real Estate" loading="lazy"></div><div class="chip"><img src="img/logo03.webp" alt="Opal Café & Restaurant" loading="lazy"></div><div class="chip"><img src="img/logo04.webp" alt="Nine11 Media" loading="lazy"></div><div class="chip"><img src="img/logo05.webp" alt="Brandy Agency" loading="lazy"></div><div class="chip"><img src="img/logo06.webp" alt="Brixon Properties" loading="lazy"></div><div class="chip"><img src="img/logo07.webp" alt="Levels Developments" loading="lazy"></div><div class="chip"><img src="img/logo08.webp" alt="Nova Realty" loading="lazy"></div><div class="chip"><img src="img/logo09.webp" alt="New Era Development" loading="lazy"></div><div class="chip"><img src="img/logo10.webp" alt="Jadeer Group" loading="lazy"></div><div class="chip"><img src="img/logo11.webp" alt="Majal" loading="lazy"></div><div class="chip"><img src="img/logo12.webp" alt="Talala" loading="lazy"></div><div class="chip"><img src="img/logo13.webp" alt="Sarai" loading="lazy"></div><div class="chip"><img src="img/logo14.webp" alt="Ebtisamty" loading="lazy"></div><div class="chip"><img src="img/logo15.webp" alt="Dr. Sherif Abdelbar Clinic" loading="lazy"></div><div class="chip"><img src="img/logo16.webp" alt="E-Dintest" loading="lazy"></div><div class="chip"><img src="img/logo17.webp" alt="Medical Zone" loading="lazy"></div><div class="chip"><img src="img/logo18.webp" alt="Beauty Care" loading="lazy"></div><div class="chip"><img src="img/logo19.webp" alt="Neama" loading="lazy"></div><div class="chip"><img src="img/logo20.webp" alt="El Ezaby" loading="lazy"></div><div class="chip"><img src="img/logo21.webp" alt="Veexia" loading="lazy"></div></div></section>
+
+<section class="light" id="path">
+  <h2>وصلت إزاي؟</h2>
+  <div class="row rv"><time>Jan 2025</time><div><h3>دبلومة الجرافيك والفريلانس</h3><p>دبلومة من Arcplan Group، وبداية الشغل الحر: لوجوهات وهويات وسوشيال لعيادات وشركات ناشئة.</p></div></div>
+  <div class="row rv"><time>Mar – Oct 2025</time><div><h3 dir="ltr" style="text-align:right">Brandy Agency</h3><p>تصميمات حملات ديجيتال للسوق الخليجي، وهويات ولوجوهات.</p></div></div>
+  <div class="row rv"><time>Oct 2025 – Now</time><div><h3 dir="ltr" style="text-align:right">Nine11 Media</h3><p>حملات سوشيال في العقارات والمطاعم والتعليم والصناعة.</p></div></div>
+  <div class="row rv"><time>Tools</time><div><h3 dir="ltr" style="text-align:right">Photoshop · Illustrator · InDesign · Canva</h3></div></div>
+</section>
+
+<section class="light" id="contact">
+  <h2>تلاقيني فين؟</h2>
+  <div class="links">
+    <a href="https://wa.me/201156043389" target="_blank" rel="noopener"><span>واتساب</span><span>+20 115 604 3389</span></a>
+    <a href="mailto:amrehab9999@gmail.com"><span>إيميل</span><span>amrehab9999@gmail.com</span></a>
+    <a href="https://www.linkedin.com/in/amrehab9999/" target="_blank" rel="noopener"><span>لينكدإن</span><span>linkedin.com/in/amrehab9999</span></a>
+    <a href="https://www.behance.net/amrehab27" target="_blank" rel="noopener"><span>بيهانس</span><span>behance.net/amrehab27</span></a>
+  </div>
+</section>
+
+<section class="cta rv"><h2>عندك فكرة<br>لبراندك؟</h2><a class="btn" href="https://wa.me/201156043389" target="_blank" rel="noopener">خلينا نشتغل سوا</a><small>© 2026 Amr Ehab</small></section>
+
+<script>
+const $=s=>document.querySelector(s), cv=$('#cv'), x=cv.getContext('2d'), img=new Image();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dpr,box,dots=[],last=-1;
+const clamp=v=>Math.max(0,Math.min(1,v));
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  if(!img.naturalWidth)return;
+  const m=W<=800, h=m?H*.68:H*.98, k=Math.min(h/img.height,(m?W*1.02:W*.64)/img.width);
+  box={w:img.width*k,h:img.height*k};box.x=(W-box.w)/2-(m?0:W*.04);box.y=m?H*.23:H-box.h;
+  const o=document.createElement('canvas'),g=o.getContext('2d'),st=Math.max(4,Math.round(box.h/170));
+  o.width=box.w;o.height=box.h;g.drawImage(img,0,0,o.width,o.height);dots=[];
+  try{const d=g.getImageData(0,0,o.width,o.height).data;
+    for(let j=0;j<o.height;j+=st)for(let i=0;i<o.width;i+=st){const p=(j*o.width+i|0)*4,r=d[p],gr=d[p+1],b=d[p+2];
+      if(d[p+3]<128)continue;const a=Math.random()*6.283,f=80+Math.random()*420;
+      dots.push([box.x+i,box.y+j,Math.cos(a)*f,Math.sin(a)*f-120,`rgb(${r},${gr},${b})`,st*.8])}
+  }catch(e){}
+  last=-1;frame();
+}
+function hero(){
+  const p=clamp(scrollY/($('.hero').offsetHeight-H)); if(p===last||!box)return; last=p;
+  const q=calm?0:clamp((p-.15)/.75);
+  x.clearRect(0,0,W,H);
+  x.globalAlpha=clamp(1-q*5);x.drawImage(img,box.x,box.y,box.w,box.h);
+  if(q>0){x.globalAlpha=clamp(q*6)*clamp((1-q)*1.6);
+    for(const d of dots){x.fillStyle=d[4];x.fillRect(d[0]+d[2]*q*q,d[1]+d[3]*q*q,d[5]*(1-q*.6),d[5]*(1-q*.6))}}
+  x.globalAlpha=1;
+  wc.style.opacity=clamp(1-q*1.6);
+  $('#t1').style.opacity=$('#t2').style.opacity=clamp(1-(q-.35)*2.5);
+}
+function frame(){hero()}
+const WORK=[{"s": "served", "t": "VEEXIA | Served", "c": "n", "cover": "served_01", "d": "دايركشن جديد لفيكسيا بمناسبة الكريسماس.\n\nالفكرة: إننا «بنسيرف» المنتج. بدل ما يبقى عبوة محطوطة على خلفية، بيتقدّم زي طبق أو مشروب: في كاس حلو، على صينية، جنب الأكل، أو وسط شنطة الخير اليومية.\n\nالأجواء: قبعة سانتا على اللوجو، تلج خفيف، فروع شجر وشرايط، وأيادي بتقدّم المنتج كأنها بتضايفك.\n\nالألوان: أزرق لـ Vee Allure والمكملات، وأخضر لـ Tricho Grow Vee، والأحمر لمسة العيد اللي بتربط الكالندر كله.", "im": [["served_01", 1400, 1750], ["served_02", 1400, 1750], ["served_03", 1400, 1750], ["served_04", 1400, 1750], ["served_05", 1400, 1750], ["served_06", 1400, 1750], ["served_07", 1400, 1750], ["served_08", 1400, 1750], ["served_09", 1400, 1750], ["served_10", 1400, 1750], ["served_11", 1400, 1750]]}, {"s": "riwaj", "t": "RIWAJ", "c": "b", "cover": "riwajg_01", "d": "هوية كاملة لوكالة تسويق: لوجو ومونوجرام وخطوط وألوان وتصوير وأيقونات وتطبيقات، في كتاب 49 صفحة.", "im": [["riwajg_01", 1600, 901], ["riwajg_02", 1600, 901], ["riwajg_03", 1600, 898], ["riwajg_04", 1600, 900], ["riwajg_05", 1600, 900], ["riwajg_06", 1600, 900], ["riwajg_07", 1600, 900], ["riwajg_08", 1600, 900], ["riwajg_09", 1600, 900], ["riwajg_10", 1600, 900], ["riwajg_11", 1600, 900], ["riwajg_12", 1600, 900], ["riwajg_13", 1600, 900], ["riwajg_14", 1600, 900], ["riwajg_15", 1600, 900], ["riwajg_16", 1600, 900], ["riwajg_17", 1600, 900], ["riwajg_18", 1600, 900], ["riwajg_19", 1600, 900], ["riwajg_20", 1600, 900], ["riwajg_21", 1600, 900], ["riwajg_22", 1600, 900], ["riwajg_23", 1600, 900], ["riwajg_24", 1600, 900], ["riwajg_25", 1600, 900], ["riwajg_26", 1600, 900], ["riwajg_27", 1600, 900], ["riwajg_28", 1600, 900], ["riwajg_29", 1600, 900], ["riwajg_30", 1600, 900], ["riwajg_31", 1600, 900], ["riwajg_32", 1600, 900], ["riwajg_33", 1600, 900], ["riwajg_34", 1600, 900], ["riwajg_35", 1600, 900], ["riwajg_36", 1600, 900], ["riwajg_37", 1600, 900], ["riwajg_38", 1600, 900], ["riwajg_39", 1600, 900], ["riwajg_40", 1600, 900], ["riwajg_41", 1600, 900], ["riwajg_42", 1600, 900], ["riwajg_43", 1600, 900], ["riwajg_44", 1600, 900], ["riwajg_45", 1600, 900], ["riwajg_46", 1600, 900], ["riwajg_47", 1600, 900], ["riwajg_48", 1600, 900], ["riwajg_49", 1600, 900]], "l": "https://www.behance.net/gallery/258910739/RIWAJ-Brand-Identity-Guidelines-(2026)"}, {"s": "italian", "t": "Italian Steak", "c": "b", "cover": "italian_01", "d": "هوية لمطعم ستيك: من اليافطة النيون لليونيفورم والتغليف.", "im": [["italian_00", 1101, 570], ["italian_01", 1101, 1070], ["italian_02", 1101, 917], ["italian_03", 1101, 636], ["italian_04", 1101, 998], ["italian_05", 1101, 765], ["italian_06", 1101, 824], ["italian_07", 1101, 824], ["italian_08", 1101, 1097], ["italian_09", 1101, 609], ["italian_10", 1101, 618], ["italian_11", 727, 1101]]}, {"s": "kafa", "t": "Kafa", "c": "b", "cover": "kafa_00", "d": "هوية لكوفي شوب: يافطات وكوبايات وتغليف.", "im": [["kafa_00", 1098, 1101], ["kafa_01", 1055, 1101], ["kafa_02", 1101, 803], ["kafa_03", 1101, 847], ["kafa_04", 821, 1028], ["kafa_05", 1101, 830], ["kafa_06", 1101, 746], ["kafa_07", 1101, 859], ["kafa_08", 1101, 730], ["kafa_09", 1101, 645], ["kafa_10", 1101, 717], ["kafa_11", 1101, 632], ["kafa_12", 1101, 717]]}, {"s": "veexia", "t": "Veexia", "c": "s", "cover": "veexia_00", "d": "براند تجميل وصحة بتلات خطوط منتجات، بنظام واحد من السوشيال للويب.", "im": [["veexia_00", 1100, 619], ["veexia_01", 1100, 619], ["veexia_02", 1100, 619], ["veexia_03", 1100, 619], ["veexia_04", 1100, 619], ["veexia_05", 1100, 619], ["veexia_06", 1100, 619], ["veexia_07", 1100, 619], ["veexia_08", 1101, 619], ["veexia_09", 1101, 619], ["veexia_10", 1101, 620], ["veexia_11", 1101, 620]], "l": "https://www.behance.net/gallery/258525527/VEEXIA-Beauty-Wellness-Creative-Campaign"}, {"s": "brixon", "t": "Brixon Properties", "c": "s", "cover": "brixon_02", "d": "بوستات وإعلانات طرق لمطور عقاري.", "im": [["brixon_01", 885, 1101], ["brixon_02", 885, 1101], ["brixon_03", 885, 1101], ["brixon_04", 1101, 750], ["brixon_05", 1101, 750], ["brixon_06", 884, 1101], ["brixon_07", 885, 1101], ["brixon_08", 1100, 748], ["brixon_09", 1101, 747]], "l": "https://www.behance.net/gallery/251138843/Real-Estate-Campaign-Collection-(BRIXON-NOVA)"}, {"s": "nova", "t": "Nova Realty", "c": "s", "cover": "nova_00", "d": "بوستات وإعلانات طرق لشركة تسويق عقاري.", "im": [["nova_00", 885, 1101], ["nova_01", 881, 1101], ["nova_02", 886, 1101], ["nova_03", 1101, 750], ["nova_04", 1101, 750], ["nova_05", 879, 1101], ["nova_06", 881, 1101], ["nova_07", 879, 1101], ["nova_08", 881, 1101], ["nova_09", 1101, 750], ["nova_10", 1101, 754], ["nova_11", 1101, 754]], "l": "https://www.behance.net/gallery/251138843/Real-Estate-Campaign-Collection-(BRIXON-NOVA)"}, {"s": "onebroker", "t": "One Broker", "c": "s", "cover": "onebroker_00", "d": "بوستات مشاريع وأنظمة سداد لشركة تسويق عقاري.", "im": [["onebroker_00", 881, 1101], ["onebroker_01", 881, 1101], ["onebroker_02", 881, 1101], ["onebroker_03", 882, 1101], ["onebroker_04", 881, 1101], ["onebroker_05", 882, 1101], ["onebroker_06", 882, 1101], ["onebroker_07", 882, 1101]], "l": "https://www.behance.net/gallery/245206533/One-Broker-Real-Estate-Social-Media-Designs"}, {"s": "sherif", "t": "Dr. Sherif Abdelbar", "c": "s", "cover": "sherif_06", "d": "محتوى سوشيال لعيادة أنف وأذن، كل بوست بيجاوب على قلق واحد.", "im": [["sherif_01", 881, 1101], ["sherif_02", 881, 1101], ["sherif_03", 881, 1101], ["sherif_04", 881, 1101], ["sherif_05", 881, 1101], ["sherif_06", 881, 1101], ["sherif_07", 881, 1101], ["sherif_08", 881, 1101], ["sherif_09", 880, 1101], ["sherif_10", 881, 1101]], "l": "https://www.behance.net/gallery/248464055/Social-Media-Content-for-Medical-Clinic"}, {"s": "edentist", "t": "eDentist.AI", "c": "s", "cover": "edentist_00", "d": "سلسلة سوشيال لمنصة أسنان بالذكاء الاصطناعي.", "im": [["edentist_00", 826, 1101], ["edentist_01", 826, 1101], ["edentist_02", 826, 1101], ["edentist_03", 826, 1101], ["edentist_04", 826, 1101], ["edentist_05", 826, 1101], ["edentist_06", 826, 1101], ["edentist_07", 826, 1101], ["edentist_08", 826, 1101], ["edentist_09", 826, 1101]], "l": "https://www.behance.net/gallery/241037921/eDentistAI-Social-Media-Designs"}, {"s": "naema", "t": "Al Naema Al Thanya", "c": "s", "cover": "naema_01", "d": "كامبين لشركة مستلزمات عيادات.", "im": [["naema_00", 826, 1101], ["naema_01", 881, 1101], ["naema_02", 881, 1101], ["naema_03", 1101, 368], ["naema_04", 827, 1101], ["naema_05", 881, 1101], ["naema_06", 881, 1101], ["naema_07", 826, 1101], ["naema_08", 881, 1101], ["naema_09", 881, 1101], ["naema_10", 881, 1101], ["naema_11", 881, 1101], ["naema_12", 881, 1101]]}, {"s": "beauty", "t": "Beauty Care Clinic", "c": "s", "cover": "beauty_02", "d": "بوستات عروض الجمعة البيضا بقالب واحد.", "im": [["beauty_00", 881, 1101], ["beauty_01", 881, 1101], ["beauty_02", 881, 1101], ["beauty_03", 880, 1101], ["beauty_04", 880, 1101], ["beauty_05", 880, 1101], ["beauty_06", 879, 1101], ["beauty_07", 879, 1101], ["beauty_08", 880, 1101], ["beauty_09", 880, 1101], ["beauty_10", 880, 1101], ["beauty_11", 880, 1101]], "l": "https://www.behance.net/gallery/241797911/Whit-Friday-offers-for-Beauty-Care-Clinic"}, {"s": "opal", "t": "OPAL Café", "c": "s", "cover": "opal_03", "d": "منيوهات وبوستات لرمضان وطول السنة.", "im": [["opal_01", 881, 1101], ["opal_02", 881, 1101], ["opal_03", 881, 1101], ["opal_04", 1101, 344], ["opal_05", 881, 1101], ["opal_06", 881, 1101], ["opal_07", 881, 1101], ["opal_08", 881, 1101], ["opal_09", 881, 1101], ["opal_10", 881, 1101], ["opal_11", 881, 1101]], "l": "https://www.behance.net/gallery/245207597/OPAL-Cafe-Restaurant-Social-Media-Designs"}, {"s": "nine11", "t": "Nine11 Media", "c": "s", "cover": "nine11_01", "d": "تصميمات سوشيال بمجسمات 3D.", "im": [["nine11_01", 881, 1101], ["nine11_02", 881, 1101], ["nine11_03", 881, 1101], ["nine11_04", 881, 1101], ["nine11_05", 881, 1101], ["nine11_06", 881, 1101], ["nine11_07", 881, 1101], ["nine11_08", 881, 1101], ["nine11_09", 881, 1101], ["nine11_10", 881, 1101], ["nine11_11", 881, 1101], ["nine11_12", 881, 1101], ["nine11_13", 881, 1101], ["nine11_14", 881, 1101], ["nine11_15", 881, 1101], ["nine11_16", 881, 1101], ["nine11_17", 881, 1101]], "l": "https://www.behance.net/gallery/247558551/Nine-11-Social-Media-Designs"}, {"s": "brandy", "t": "Brandy", "c": "s", "cover": "brandy_01", "d": "تصميمات سوشيال عربي بأسلوب الكولاج.", "im": [["brandy_00", 826, 1101], ["brandy_01", 826, 1101], ["brandy_02", 826, 1101], ["brandy_03", 826, 1101], ["brandy_04", 827, 1101], ["brandy_05", 827, 1101], ["brandy_06", 826, 1101], ["brandy_07", 826, 1101], ["brandy_08", 826, 1101], ["brandy_09", 826, 1101], ["brandy_10", 827, 1101], ["brandy_11", 826, 1101], ["brandy_12", 826, 1101], ["brandy_13", 826, 1101], ["brandy_14", 826, 1101]]}, {"s": "ashram", "t": "Al Ashram Hi One", "c": "s", "cover": "ashram_01", "d": "تصميمات سوشيال ميديا لمصنع صباغة وطباعة وتجهيز منسوجات.", "im": [["ashram_01", 1080, 1350], ["ashram_02", 1080, 1350], ["ashram_03", 1080, 1350], ["ashram_04", 1080, 1350], ["ashram_05", 1080, 1350], ["ashram_06", 1080, 1350], ["ashram_07", 1080, 1350], ["ashram_08", 1080, 1350], ["ashram_09", 1080, 1350], ["ashram_10", 1080, 1350]], "l": "https://www.behance.net/gallery/245207849/AL-ASHRAM-HI-ONE-FACTORY-Social-Media-Designs"}, {"s": "driving", "t": "El Banna Driving Academy", "c": "s", "cover": "driving_08", "d": "تصميمات سوشيال ميديا وعروض لأكاديمية تعليم سواقة.", "im": [["driving_01", 1080, 1350], ["driving_02", 1080, 1350], ["driving_03", 1080, 1350], ["driving_04", 1080, 1350], ["driving_05", 1200, 1703], ["driving_06", 1200, 1703], ["driving_07", 1200, 1703], ["driving_08", 1080, 1350], ["driving_09", 1080, 1350], ["driving_10", 1080, 1350], ["driving_11", 1080, 1350], ["driving_12", 1080, 1350], ["driving_13", 1080, 1350], ["driving_14", 1080, 1350], ["driving_15", 1080, 1350], ["driving_16", 1080, 1350], ["driving_17", 1080, 1350]], "l": "https://www.behance.net/gallery/245206323/Driving-Academy-Social-Media-Designs"}, {"s": "ebtesamty", "t": "Ebtesamty & Majal", "c": "s", "cover": "ebtesamty_02", "d": "عروض أكتوبر الوردي لعيادات أسنان.", "im": [["ebtesamty_01", 1080, 1440], ["ebtesamty_02", 1080, 1440], ["ebtesamty_03", 1080, 1440], ["ebtesamty_04", 1080, 1440], ["ebtesamty_05", 1080, 1440], ["ebtesamty_06", 1080, 1440], ["ebtesamty_07", 1080, 1440]], "l": "https://www.behance.net/gallery/241797435/Pink-Month-offers-for-Ebtesamty-Magal"}];
+const CAT={b:'براند آيدنتتي',s:'سوشيال ميديا',n:'سوشيال ميديا · دايركشن جديد'};
+const inF=w=>filter==='all'||w.c===filter||(filter==='s'&&w.c==='n');
+const view=$('#view'),lb=$('#lb'),vg=$('#vg');
+let cur=-1,shot=0,filter='all',pushed=false;
+function cards(){
+  $('#cards').innerHTML=WORK.map((w,i)=>!inF(w)?'':
+  `<article class="card"><button class="open" data-i="${i}"><div class="pic"><img src="img/${w.cover}.webp" alt="" loading="lazy"></div><h3 dir="ltr">${w.t}</h3></button><span>${CAT[w.c]}</span><div class="acts"><button class="go" data-i="${i}">شوف المشروع</button>${w.l?`<a href="${w.l}" target="_blank" rel="noopener">على بيهانس ↗</a>`:''}</div></article>`).join('');
+}
+function list(){return WORK.map((w,i)=>i).filter(i=>WORK[i].im.length).filter(i=>inF(WORK[i]))}
+function show(){
+  const i=WORK.findIndex(w=>'#p-'+w.s===location.hash);
+  lb.hidden=true;
+  if(i<0){view.hidden=true;document.body.style.overflow='';if(cur>=0)$(`.card[data-i="${cur}"]`)?.focus({preventScroll:true});cur=-1;return}
+  cur=i;const w=WORK[i];
+  $('#vt').textContent=w.t;$('#vc').textContent=CAT[w.c];$('#vd').textContent=w.d;$('#vl').hidden=!w.l;if(w.l)$('#vl').href=w.l;
+  vg.className='masonry'+(w.s==='riwaj'?' book':w.im.filter(m=>m[1]>m[2]*1.4).length>w.im.length/2?' wide':'');
+  vg.innerHTML=w.im.map((m,k)=>`<button data-k="${k}" aria-label="كبّر الصورة ${k+1}"><img src="img/${m[0]}.webp" width="${m[1]}" height="${m[2]}" alt="${w.t}" loading="lazy"></button>`).join('');
+  const l=list(),n=WORK[l[(l.indexOf(i)+1)%l.length]]||WORK[0];
+  $('#next').textContent='المشروع اللي بعده: '+n.t;$('#next').onclick=()=>{history.replaceState(null,'','#p-'+n.s);show()};
+  view.hidden=false;view.scrollTop=0;document.body.style.overflow='hidden';$('#back').focus({preventScroll:true});
+}
+function zoom(k){const im=WORK[cur].im;shot=(k+im.length)%im.length;lb.querySelector('img').src=`img/${im[shot][0]}.webp`;lb.hidden=false}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(o=>o.setAttribute('aria-pressed',o===b));cards()});
+$('#cards').onclick=e=>{const c=e.target.closest('button[data-i]');if(c){pushed=true;location.hash='p-'+WORK[c.dataset.i].s}};
+$('#back').onclick=()=>{if(pushed){pushed=false;history.back()}else{history.replaceState(null,'','#work');show();$('#work').scrollIntoView()}};
+vg.onclick=e=>{const b=e.target.closest('button');if(b)zoom(+b.dataset.k)};
+lb.onclick=e=>{const c=e.target.className;if(c==='n')zoom(shot+1);else if(c==='p')zoom(shot-1);else if(e.target.tagName!=='IMG')lb.hidden=true};
+addEventListener('keydown',e=>{if(!lb.hidden){if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')zoom(shot+1);if(e.key==='ArrowRight')zoom(shot-1)}else if(!view.hidden&&e.key==='Escape')$('#back').click()});
+addEventListener('hashchange',show);
+cards();show();
+addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+addEventListener('resize',size);
+
+const wc=$('#word'),wx=wc.getContext('2d');
+let pts=[],WW,WH,R=120,mx=-1e4,my=-1e4,running=false,seen=true;
+function word(){
+  const d2=Math.min(devicePixelRatio||1,2);WW=wc.clientWidth;WH=wc.clientHeight;wc.width=WW*d2;wc.height=WH*d2;wx.setTransform(d2,0,0,d2,0,0);
+  const m=WW<=800,o=document.createElement('canvas'),g=o.getContext('2d');o.width=WW;o.height=WH;
+  g.font='800 100px HG, Arial Black, sans-serif';const tm=g.measureText('AMR');
+  const fs=Math.min(100*WW*.95/tm.width,WH*(m?.4:.72));g.font=`800 ${fs}px HG, Arial Black, sans-serif`;
+  g.textAlign='center';g.fillStyle='#fff';g.direction='ltr';g.fillText('AMR',WW/2,m?WH*.13+fs*.72:WH*.13+fs*.72);
+  const px=g.getImageData(0,0,o.width,o.height).data,st=m?5:9,r=m?1.5:2.4;pts=[];R=m?70:130;
+  for(let y=0;y<o.height;y+=st)for(let X=0;X<o.width;X+=st)if(px[(y*o.width+X)*4+3]>128)pts.push({hx:X,hy:y,x:calm?X:Math.random()*WW,y:calm?y:Math.random()*WH,vx:0,vy:0,r,c:Math.random()<.12?'#c8f04a':'#f4f1ea'});
+  wake();
+}
+function tick(){
+  let moving=false;wx.clearRect(0,0,WW,WH);
+  for(const p of pts){
+    const dx=p.x-mx,dy=p.y-my,q=dx*dx+dy*dy;
+    if(q<R*R){const d=Math.sqrt(q)||1,f=(1-d/R)*6;p.vx+=dx/d*f;p.vy+=dy/d*f}
+    p.vx=(p.vx+(p.hx-p.x)*.035)*.84;p.vy=(p.vy+(p.hy-p.y)*.035)*.84;p.x+=p.vx;p.y+=p.vy;
+    if(Math.abs(p.vx)+Math.abs(p.vy)>.05)moving=true;
+    wx.fillStyle=p.c;wx.beginPath();wx.arc(p.x,p.y,p.r,0,6.283);wx.fill();
+  }
+  if(moving&&seen)requestAnimationFrame(tick);else running=false;
+}
+function wake(){if(!running&&seen){running=true;requestAnimationFrame(tick)}}
+function point(e){const b=wc.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;wake()}
+function away(){mx=my=-1e4;wake()}
+addEventListener('pointermove',point,{passive:true});addEventListener('pointerdown',point,{passive:true});
+addEventListener('pointerup',e=>e.pointerType!=='mouse'&&away());addEventListener('pointercancel',away);
+document.documentElement.addEventListener('pointerleave',away);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;wake()}).observe($('.hero'));
+addEventListener('resize',word);
+document.fonts.load('800 100px HG').finally(word);
+img.onload=size;img.src='img/amr-v3.webp';
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.rv,.window').forEach(e=>io.observe(e));
+</script>
+</body></html>
